@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💌</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:#050816;
+    font-family:'Cormorant Garamond', serif;
+}
+
+/* bintang */
+.star{
+    position:absolute;
+    background:white;
+    border-radius:50%;
+    animation:blink 3s infinite;
+}
+
+@keyframes blink{
+    0%,100%{opacity:.2;}
+    50%{opacity:1;}
+}
+
+/* glow */
+.glow{
+    position:absolute;
+    width:500px;
+    height:500px;
+    border-radius:50%;
+    background:rgba(255,170,220,.08);
+    filter:blur(100px);
+}
+
+/* surat */
+.letter{
+    text-align:center;
+    z-index:10;
+}
+
+.small{
+    color:rgba(255,255,255,.5);
+    letter-spacing:8px;
+    font-size:14px;
+    margin-bottom:20px;
+}
+
+.main{
+    color:white;
+    font-size:70px;
+    font-weight:300;
+    text-shadow:0 0 25px rgba(255,255,255,.2);
+}
+
+.line{
+    width:120px;
+    height:1px;
+    background:rgba(255,255,255,.2);
+    margin:25px auto;
+}
+
+.footer{
+    color:rgba(255,255,255,.45);
+    font-size:15px;
+    letter-spacing:3px;
+}
+</style>
+</head>
+<body>
+
+<div class="glow"></div>
+
+<div class="letter">
+    <div class="small">A LETTER FOR YOU</div>
+
+    <div class="main">
+        I LOVE YOU
+    </div>
+
+    <div class="line"></div>
+
+    <div class="footer">
+        June, under the stars
+    </div>
+</div>
+
+<script>
+for(let i=0;i<200;i++){
+    let star=document.createElement("div");
+
+    star.className="star";
+
+    let size=Math.random()*3;
+
+    star.style.width=size+"px";
+    star.style.height=size+"px";
+
+    star.style.left=Math.random()*100+"%";
+    star.style.top=Math.random()*100+"%";
+
+    star.style.animationDelay=Math.random()*5+"s";
+
+    document.body.appendChild(star);
+}
+</script>
+
+</body>
+</html>
